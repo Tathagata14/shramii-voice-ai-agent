@@ -1,0 +1,29 @@
+Question: What appliances do you repair?
+Answer: We service air conditioners, refrigerators, washing machines, microwaves, geysers, water purifiers and mixer grinders.
+
+Question: What appointment times are available?
+Answer: Our supported appointment times are 9 AM, 10 AM, 11 AM and 2 PM, subject to technician availability.
+
+Question: How can I cancel my appointment?
+Answer: Press 2 during the appointment confirmation call to cancel your booking.
+
+Question: How can I reschedule my appointment?
+Answer: Press 3 during the confirmation call and provide your preferred appointment time.
+
+Question: How can I confirm my appointment?
+Answer: Press 1 during the appointment confirmation call.
+
+Question: What information should I provide?
+Answer: Please provide the appliance name, appliance problem, nearby address landmark and preferred appointment time.
+
+Question: What should I do if my appliance has a burning smell?
+Answer: Stop using the appliance. Disconnect the power only if it is safe to do so. The case must be escalated for urgent human assistance.
+
+Question: What happens if I miss the confirmation call?
+Answer: Your existing appointment slot remains reserved until further review.
+
+Question: Can I stop receiving calls?
+Answer: Yes. Request that we do not call you again, and your contact preference will be recorded.
+
+Question: How is the final repair cost determined?
+Answer: The final repair cost depends on the technician's inspection, required spare parts and the nature of the problem. Exact repair costs cannot be guaranteed before inspection.

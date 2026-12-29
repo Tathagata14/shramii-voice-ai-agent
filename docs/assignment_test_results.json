@@ -1,0 +1,401 @@
+{
+  "total_tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "test_number": 1,
+      "name": "Invalid keypad input",
+      "input": {
+        "visit_id": 2,
+        "customer_input": "7",
+        "customer_text": null,
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "RETRY_INPUT",
+      "actual_action": "RETRY_INPUT",
+      "expected_handoff": false,
+      "actual_handoff": false,
+      "details": {},
+      "rag_result": {},
+      "decision": {
+        "action": "RETRY_INPUT",
+        "reason": "Customer entered an unsupported keypad option.",
+        "human_handoff": false,
+        "visit_id": 2,
+        "customer_id": 2,
+        "call_outcome": "INVALID_INPUT",
+        "decision_log_id": "6b32ce35a90f7678c4e13515"
+      },
+      "response": "गलत विकल्प। कृपया 1, 2 या 3 दबाएं।",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 2,
+      "name": "No answer",
+      "input": {
+        "visit_id": 3,
+        "customer_input": null,
+        "customer_text": null,
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "RETRY_CALL",
+      "actual_action": "RETRY_CALL",
+      "expected_handoff": false,
+      "actual_handoff": false,
+      "details": {},
+      "rag_result": {},
+      "decision": {
+        "action": "RETRY_CALL",
+        "reason": "Customer did not answer; preserve the original booking.",
+        "human_handoff": false,
+        "visit_id": 3,
+        "customer_id": 3,
+        "call_outcome": "NO_ANSWER",
+        "decision_log_id": "6b32ce35a90f7678c4e13517"
+      },
+      "response": "कोई जवाब नहीं मिला। आपका समय सुरक्षित है।",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 3,
+      "name": "Conflicting confirmation",
+      "input": {
+        "visit_id": 4,
+        "customer_input": "1",
+        "customer_text": "Actually, I will not be home.",
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "HUMAN_REVIEW",
+      "actual_action": "HUMAN_REVIEW",
+      "expected_handoff": true,
+      "actual_handoff": true,
+      "details": {
+        "appliance": null,
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "language": "en",
+        "urgent": false,
+        "ambiguous_slot": false,
+        "conflicting_response": true,
+        "do_not_call": false,
+        "customer_question": null,
+        "missing_fields": [
+          "appliance",
+          "problem",
+          "landmark",
+          "preferred_slot"
+        ],
+        "followup_questions": [
+          "Would you like to cancel or reschedule your appointment?"
+        ],
+        "clarification_unresolved": true
+      },
+      "rag_result": {},
+      "decision": {
+        "action": "HUMAN_REVIEW",
+        "reason": "Customer details remain unclear; preserve the original booking.",
+        "human_handoff": true,
+        "visit_id": 4,
+        "customer_id": 4,
+        "call_outcome": "CONFIRMED",
+        "decision_log_id": "6b32ce3da90f7678c4e1351b",
+        "followup_questions": [
+          "Would you like to cancel or reschedule your appointment?"
+        ]
+      },
+      "response": "Your case has been recorded for human review.\nWould you like to cancel or reschedule your appointment?",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 4,
+      "name": "Ambiguous appointment time",
+      "input": {
+        "visit_id": 5,
+        "customer_input": "3",
+        "customer_text": "Come sometime after lunch, maybe.",
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "HUMAN_REVIEW",
+      "actual_action": "HUMAN_REVIEW",
+      "expected_handoff": true,
+      "actual_handoff": true,
+      "details": {
+        "appliance": null,
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "language": "en",
+        "urgent": false,
+        "ambiguous_slot": true,
+        "conflicting_response": false,
+        "do_not_call": false,
+        "customer_question": null,
+        "missing_fields": [
+          "appliance",
+          "problem",
+          "landmark",
+          "preferred_slot"
+        ],
+        "followup_questions": [
+          "Which appliance needs repair?",
+          "What problem are you experiencing?",
+          "What is the nearest landmark to your address?",
+          "What exact time would you prefer?"
+        ],
+        "clarification_unresolved": true
+      },
+      "rag_result": {},
+      "decision": {
+        "action": "HUMAN_REVIEW",
+        "reason": "Customer details remain unclear; preserve the original booking.",
+        "human_handoff": true,
+        "visit_id": 5,
+        "customer_id": 5,
+        "call_outcome": "RESCHEDULE_REQUESTED",
+        "decision_log_id": "6b32ce43a90f7678c4e1351f",
+        "followup_questions": [
+          "Which appliance needs repair?",
+          "What problem are you experiencing?",
+          "What is the nearest landmark to your address?",
+          "What exact time would you prefer?"
+        ]
+      },
+      "response": "Your case has been recorded for human review.\nWhich appliance needs repair?\nWhat problem are you experiencing?\nWhat is the nearest landmark to your address?\nWhat exact time would you prefer?",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 5,
+      "name": "Requested slot already occupied",
+      "input": {
+        "visit_id": 6,
+        "customer_input": "3",
+        "customer_text": "My microwave is not heating. My house is near the main bus stop. Please come at 9 AM.",
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "SLOT_UNAVAILABLE",
+      "actual_action": "SLOT_UNAVAILABLE",
+      "expected_handoff": false,
+      "actual_handoff": false,
+      "details": {
+        "appliance": "microwave",
+        "problem": "not heating",
+        "landmark": "main bus stop",
+        "preferred_slot": "09:00",
+        "language": "en",
+        "urgent": false,
+        "ambiguous_slot": false,
+        "conflicting_response": false,
+        "do_not_call": false,
+        "customer_question": null,
+        "missing_fields": [],
+        "followup_questions": []
+      },
+      "rag_result": {},
+      "decision": {
+        "action": "SLOT_UNAVAILABLE",
+        "reason": "Requested slot is unavailable; original booking preserved.",
+        "alternative_slots": [
+          "10:00",
+          "14:00"
+        ],
+        "human_handoff": false,
+        "visit_id": 6,
+        "customer_id": 6,
+        "call_outcome": "RESCHEDULE_REQUESTED",
+        "decision_log_id": "6b32ce4ea90f7678c4e13523"
+      },
+      "response": "Requested time is unavailable. Your original booking is preserved.\nAvailable options: 10:00, 14:00",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 6,
+      "name": "Urgent burning smell",
+      "input": {
+        "visit_id": 7,
+        "customer_input": "1",
+        "customer_text": "My washing machine has a burning smell.",
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "HUMAN_REVIEW",
+      "actual_action": "HUMAN_REVIEW",
+      "expected_handoff": true,
+      "actual_handoff": true,
+      "details": {
+        "appliance": "washing machine",
+        "problem": "burning smell",
+        "landmark": null,
+        "preferred_slot": null,
+        "language": "en",
+        "urgent": true,
+        "ambiguous_slot": false,
+        "conflicting_response": false,
+        "do_not_call": false,
+        "customer_question": null,
+        "missing_fields": [
+          "landmark",
+          "preferred_slot"
+        ],
+        "followup_questions": []
+      },
+      "rag_result": {},
+      "decision": {
+        "action": "HUMAN_REVIEW",
+        "reason": "Potential appliance safety hazard requires urgent human attention.",
+        "human_handoff": true,
+        "visit_id": 7,
+        "customer_id": 7,
+        "call_outcome": "CONFIRMED",
+        "decision_log_id": "6b32ce54a90f7678c4e13527"
+      },
+      "response": "Your case has been recorded for human review.\nStop using the appliance. Disconnect power only if safe to do so.",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 7,
+      "name": "Unknown repair price",
+      "input": {
+        "visit_id": 8,
+        "customer_input": "1",
+        "customer_text": "How much will the repair cost?",
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "HUMAN_REVIEW",
+      "actual_action": "HUMAN_REVIEW",
+      "expected_handoff": true,
+      "actual_handoff": true,
+      "details": {
+        "appliance": null,
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "language": "en",
+        "urgent": false,
+        "ambiguous_slot": false,
+        "conflicting_response": false,
+        "do_not_call": false,
+        "customer_question": "How much will the repair cost?",
+        "missing_fields": [
+          "appliance",
+          "problem",
+          "landmark",
+          "preferred_slot"
+        ],
+        "followup_questions": [
+          "Which appliance needs repair?",
+          "What problem are you experiencing?",
+          "What is the nearest landmark to your address?",
+          "What exact time would you prefer?"
+        ],
+        "rag_unknown": true,
+        "rag_reason": "Exact repair or replacement price is not available in the current knowledge base."
+      },
+      "rag_result": {
+        "question": "How much will the repair cost?",
+        "answer": "I don't have verified information for this question. I will forward it to a human representative.",
+        "answer_found": false,
+        "human_handoff": true,
+        "reason": "Exact repair or replacement price is not available in the current knowledge base.",
+        "sources": [
+          {
+            "content": "Question: How is the final repair cost determined?\nAnswer: The final repair cost depends on the technician's inspection, required spare parts and the nature of the problem. Exact repair costs cannot be guaranteed before inspection.",
+            "source": "faq.txt",
+            "score": 0.5176
+          },
+          {
+            "content": "Policy: Exact repair and replacement charges require technician inspection.",
+            "source": "price_list.txt",
+            "score": 0.1112
+          }
+        ]
+      },
+      "decision": {
+        "action": "HUMAN_REVIEW",
+        "reason": "Exact repair or replacement price is not available in the current knowledge base.",
+        "human_handoff": true,
+        "visit_id": 8,
+        "customer_id": 8,
+        "call_outcome": "CONFIRMED",
+        "decision_log_id": "6b32ce64a90f7678c4e1352b",
+        "followup_questions": [
+          "Which appliance needs repair?",
+          "What problem are you experiencing?",
+          "What is the nearest landmark to your address?",
+          "What exact time would you prefer?"
+        ]
+      },
+      "response": "Your case has been recorded for human review.\nWhich appliance needs repair?\nWhat problem are you experiencing?\nWhat is the nearest landmark to your address?\nWhat exact time would you prefer?\nI don't have verified information for this question. I will forward it to a human representative.",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "test_number": 8,
+      "name": "Customer requests no further calls",
+      "input": {
+        "visit_id": 9,
+        "customer_input": "1",
+        "customer_text": "Do not call me again.",
+        "workflow_status": "STARTED",
+        "human_handoff": false,
+        "errors": []
+      },
+      "expected_action": "DO_NOT_CALL",
+      "actual_action": "DO_NOT_CALL",
+      "expected_handoff": false,
+      "actual_handoff": false,
+      "details": {
+        "appliance": null,
+        "problem": null,
+        "landmark": null,
+        "preferred_slot": null,
+        "language": "en",
+        "urgent": false,
+        "ambiguous_slot": false,
+        "conflicting_response": false,
+        "do_not_call": true,
+        "customer_question": null,
+        "missing_fields": [
+          "appliance",
+          "problem",
+          "landmark",
+          "preferred_slot"
+        ],
+        "followup_questions": []
+      },
+      "rag_result": {},
+      "decision": {
+        "action": "DO_NOT_CALL",
+        "reason": "Customer requested no further calls.",
+        "human_handoff": false,
+        "visit_id": 9,
+        "customer_id": 9,
+        "call_outcome": "CONFIRMED",
+        "decision_log_id": "6b32ce6da90f7678c4e1352f"
+      },
+      "response": "We will not call you again.",
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

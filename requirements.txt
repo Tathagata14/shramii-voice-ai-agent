@@ -1,0 +1,14 @@
+langchain
+langgraph
+langsmith
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-text-splitters
+python-dotenv
+pydantic
+psycopg[binary]
+pymongo
+streamlit
+pytest
+scikit-learn

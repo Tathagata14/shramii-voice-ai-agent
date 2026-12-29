@@ -1,0 +1,31 @@
+All prices below are fictional demonstration prices.
+
+Service: AC general servicing
+Price: INR 599
+
+Service: Refrigerator inspection
+Price: INR 299
+
+Service: Washing machine inspection
+Price: INR 299
+
+Service: Microwave inspection
+Price: INR 349
+
+Service: Geyser inspection
+Price: INR 299
+
+Service: Water purifier inspection
+Price: INR 249
+
+Service: Mixer grinder inspection
+Price: INR 199
+
+Service: General technician visit
+Price: INR 299
+
+Policy: Spare parts are charged separately.
+
+Policy: Exact repair and replacement charges require technician inspection.
+
+Policy: If a requested price is not listed, do not estimate or invent a price. Escalate the question to a human representative.
